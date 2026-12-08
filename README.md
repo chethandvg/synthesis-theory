@@ -6,6 +6,9 @@
 [![Proofs](https://github.com/chethandvg/synthesis-theory/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/synthesis-theory/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24044021.svg)](https://doi.org/10.5281/zenodo.24044021)
+[![crates.io](https://img.shields.io/crates/v/synthesis-theory)](https://crates.io/crates/synthesis-theory)
+[![PyPI](https://img.shields.io/pypi/v/synthesis-theory)](https://pypi.org/project/synthesis-theory/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/synthesis-theory)](https://www.npmjs.com/package/@chethandvg/synthesis-theory)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -44,7 +47,7 @@ A port of the instruments of the project's earlier Python toolkit (`lifesound.py
 
 ```toml
 [dependencies]
-synthesis-theory = { git = "https://github.com/chethandvg/synthesis-theory", tag = "v0.1.0" }
+synthesis-theory = "0.1.1"
 ```
 
 ```rust
@@ -60,10 +63,10 @@ let sidebands = fm_spectrum(1000.0, 1400.0, 2.0, 3, 1.0, SR)?; // 0.1289, 0.3528
 let ratios = free_bar_ratios(4)?; // 1, 2.756539, 5.403918, 8.932950
 ```
 
-**Python** (builds the Rust core with maturin; signals come back as numpy arrays)
+**Python** (wheels for the usual Linux, macOS and Windows platforms, listed in [bindings/python](bindings/python); signals come back as numpy arrays)
 
 ```bash
-pip install "git+https://github.com/chethandvg/synthesis-theory@v0.1.0#subdirectory=bindings/python"
+pip install synthesis-theory
 ```
 
 ```python
@@ -78,10 +81,14 @@ st.free_bar_ratios(4)  # array([1.        , 2.75653851, 5.40391763, 8.93295035])
 st.karplus_strong(440.0, 1.0, decay=1.5)  # ValueError: decay must be in [0, 1], got 1.5
 ```
 
-**JavaScript / WebAssembly** (build steps in [bindings/wasm](bindings/wasm))
+**JavaScript / WebAssembly** (the browser build is shown; in Node, `require("@chethandvg/synthesis-theory")` gives the same functions and needs no `init()`; more in [bindings/wasm](bindings/wasm))
+
+```bash
+npm install @chethandvg/synthesis-theory
+```
 
 ```js
-import init, { karplus_strong, karplus_strong_tuned, fm_bell, heartbeat } from "./pkg/web/synthesis_theory_wasm.js";
+import init, { karplus_strong, karplus_strong_tuned, fm_bell, heartbeat } from "@chethandvg/synthesis-theory/web";
 
 await init();
 const flat = karplus_strong(440, 2, 44100, 0.996, 0, 2000);        // Float64Array, sounds at 438.81 Hz

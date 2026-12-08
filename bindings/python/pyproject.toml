@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "synthesis-theory"
-version = "0.1.0"
+version = "0.1.1"
 description = "Beats, FM sidebands, free-bar mode ratios and Karplus-Strong strings in Rust, Python and WebAssembly, proved in Lean 4 or verified numerically."
 readme = "README.md"
 license = "Apache-2.0"
@@ -16,6 +16,7 @@ classifiers = [
   "Programming Language :: Rust",
   "Programming Language :: Python :: 3",
   "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Multimedia :: Sound/Audio",
 ]
 
 [project.urls]
